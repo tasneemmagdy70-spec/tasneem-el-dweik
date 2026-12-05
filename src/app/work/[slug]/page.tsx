@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Almarai, IBM_Plex_Sans } from "next/font/google";
 import { CASE_STUDIES, caseStudy, type Figure } from "@/lib/case-studies";
@@ -13,7 +12,7 @@ import CaseProgress from "@/components/case/CaseProgress";
 import Reveal from "@/components/case/Reveal";
 import SnapStrip from "@/components/case/SnapStrip";
 import ArtifactZoom from "@/components/case/ArtifactZoom";
-import BackToWork from "@/components/case/BackToWork";
+import BackToWork, { HomeLink } from "@/components/case/BackToWork";
 
 // each project's own typeface, for its design-system specimen (Inter is the site's own font)
 const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "700"], display: "swap" });
@@ -87,9 +86,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" />
               </svg>
             </BackToWork>
-            <Link href="/" className="font-script text-[1.7rem] leading-none text-ink transition-colors hover:text-blue-glow" aria-label={t.home} dir="ltr">
+            <HomeLink className="font-script text-[1.7rem] leading-none text-ink transition-colors hover:text-blue-glow" label={t.home}>
               El-Dweik
-            </Link>
+            </HomeLink>
           </div>
           <ThemeToggle />
         </div>

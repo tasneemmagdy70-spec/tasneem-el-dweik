@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { uiSound } from "@/lib/uiSound";
 import { animate, motion, useAnimationFrame, useMotionValue, useMotionValueEvent, useReducedMotion, type MotionValue } from "motion/react";
@@ -492,7 +493,8 @@ export default function ProjectOrbit({ index, snap = false, onIndex, drag, show,
             className="absolute left-0 top-0 origin-center opacity-0 will-change-transform"
             style={{ width: CW }}
           >
-              <a
+              {/* a case study opens inside the app (so "back" returns here in an instant); Behance in a new tab */}
+              <Link
                 href={proj.caseStudy ?? proj.href}
                 {...(proj.caseStudy ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                 data-sound={isActive ? undefined : "own"}
@@ -590,7 +592,7 @@ export default function ProjectOrbit({ index, snap = false, onIndex, drag, show,
                 >
                   <span className="text-blue-glow">{String(i + 1).padStart(2, "0")}</span> {proj.name}
                 </span>
-              </a>
+              </Link>
           </div>
         );
       })}

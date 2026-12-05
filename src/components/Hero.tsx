@@ -233,7 +233,8 @@ export default function Hero() {
   // coming back from a case study ("← All work"): land on the work, not on the first screen
   useEffect(() => {
     if (!done || window.location.hash !== "#best-work") return;
-    history.replaceState(null, "", window.location.pathname);
+    // (keep the router's own state on this history entry — dropping it turns a later "back" into a full reload)
+    history.replaceState(history.state, "", window.location.pathname);
     goTo(3);
   }, [done, goTo]);
 
@@ -246,9 +247,21 @@ export default function Hero() {
   const [snap, setSnap] = useState(() => !!returnTo.slug);
   useLayoutEffect(() => {
     if (!returnTo.slug) return;
-    const land = () => window.scrollTo({ top: heroY(REST[3]), behavior: "instant" });
+    // the router may still be revealing this page (kept hidden in memory while you read the case
+    // study): wait until it has its real height, then land — and once more on the next frame, in
+    // case anything else moved the page after us
+    let raf = 0;
+    let tries = 0;
+    let landed = 0;
+    const land = () => {
+      const hero = document.getElementById("top");
+      if (hero && hero.offsetHeight > window.innerHeight) {
+        window.scrollTo({ top: heroY(REST[3]), behavior: "instant" });
+        landed++;
+      }
+      if (landed < 2 && tries++ < 60) raf = requestAnimationFrame(land);
+    };
     land();
-    const raf = requestAnimationFrame(land); // in case anything else moved the page after us
     // keep the note a moment, so nothing that runs right after (the intro's "start at the top")
     // sends the page back up; then forget it, so a later visit gets the normal front door
     const t = window.setTimeout(() => {
