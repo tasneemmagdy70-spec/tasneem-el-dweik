@@ -56,6 +56,7 @@ export function coreStage(vw: number, vh: number, mobile: boolean) {
 
 type Props = {
   index: number; // the project on stage
+  snap?: boolean; // put that project on stage at once (coming back from its case study), no turn
   onIndex: (i: number) => void;
   drag: MotionValue<number>; // a finger's sideways travel in px while it's on the work (NaN = none)
   show: MotionValue<number>; // 0 → 1 as the layer arrives
@@ -68,7 +69,7 @@ type Props = {
 
 const HINT_KEY = "ed-orbit-hint";
 
-export default function ProjectOrbit({ index, onIndex, drag, show, enabled, mobile, vw, vh, onAll }: Props) {
+export default function ProjectOrbit({ index, snap = false, onIndex, drag, show, enabled, mobile, vw, vh, onAll }: Props) {
   const reduce = useReducedMotion();
   const N = PROJECTS.length;
   const stage = coreStage(vw, vh, mobile);
@@ -217,12 +218,16 @@ export default function ProjectOrbit({ index, onIndex, drag, show, enabled, mobi
     indexRef.current = index;
     // right after a finger let go the stage is already moving: carry on (ease-out), don't restart
     const fromFinger = performance.now() - releasedAt.current < 200;
+    if (snap) {
+      at.set(index);
+      return;
+    }
     const c = animate(at, index, {
       duration: reduce ? 0 : fromFinger ? 0.55 : 0.8,
       ease: fromFinger ? [0.33, 1, 0.68, 1] : [0.4, 0, 0.2, 1],
     });
     return () => c.stop();
-  }, [index, at, reduce]);
+  }, [index, at, reduce, snap]);
 
   // gentle auto-advance (phones & tablets): while you rest on the work, the next project comes
   // forward every few seconds; any touch pauses it; it stops at the last project

@@ -10,7 +10,7 @@ import { DrawPath } from "./DrawStroke";
 import { LOAD_MS, STAGE, useIntro, useIsDesktop } from "./useIntro";
 import Loader from "./Loader";
 import { FEATURED } from "@/lib/projects";
-import { LAYERS, RAW_STOPS, goToLayer } from "@/lib/depth";
+import { LAYERS, RAW_STOPS, REST, goToLayer, heroY, returnTo } from "@/lib/depth";
 import { useLayerPager } from "./useLayerPager";
 import ProjectOrbit, { coreStage } from "./ProjectOrbit";
 import { CV_URL } from "@/lib/contact";
@@ -134,8 +134,13 @@ export default function Hero() {
 
   // each layer has its own depth (0 / 120 / 240 / 360m); arriving counts up (or down) to it
   // in step with the move — never a jump from 198 to 360 halfway through a glide
-  const depth = useMotionValue(0);
+  // (back from a case study the depth is simply where you are — no counting up to it)
+  const depth = useMotionValue(returnTo.slug ? CHAPTERS[3].depth : 0);
   useEffect(() => {
+    if (returnTo.slug) {
+      depth.set(CHAPTERS[chapter].depth);
+      return;
+    }
     const c = animate(depth, CHAPTERS[chapter].depth, { duration: 0.9, ease });
     return () => c.stop();
   }, [chapter, depth]);
@@ -233,7 +238,28 @@ export default function Hero() {
   }, [done, goTo]);
 
   // The Core: which project is on stage. Sideways swipes, arrows and ←/→ turn it.
-  const [proj, setProj] = useState(0);
+  // Back from a case study: that project is on stage from the very first render (so the orbit
+  // never turns through the others), and the page is on the orbit before the first paint (no slide
+  // down from the top). `returnTo` is only ever set on the client, after the first load, so a
+  // server render and the first client render still agree.
+  const [proj, setProj] = useState(() => (returnTo.slug ? Math.max(0, FEATURED.findIndex((p) => p.caseStudy === `/work/${returnTo.slug}`)) : 0));
+  const [snap, setSnap] = useState(() => !!returnTo.slug);
+  useLayoutEffect(() => {
+    if (!returnTo.slug) return;
+    const land = () => window.scrollTo({ top: heroY(REST[3]), behavior: "instant" });
+    land();
+    const raf = requestAnimationFrame(land); // in case anything else moved the page after us
+    // keep the note a moment, so nothing that runs right after (the intro's "start at the top")
+    // sends the page back up; then forget it, so a later visit gets the normal front door
+    const t = window.setTimeout(() => {
+      returnTo.slug = null;
+      setSnap(false);
+    }, 600);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(t);
+    };
+  }, []);
   const chapterRef = useRef(chapter);
   useEffect(() => {
     chapterRef.current = chapter;
@@ -408,6 +434,7 @@ export default function Hero() {
         {desktop !== null && (
           <ProjectOrbit
             index={proj}
+            snap={snap}
             onIndex={setProj}
             drag={sideDrag}
             show={coreShow}

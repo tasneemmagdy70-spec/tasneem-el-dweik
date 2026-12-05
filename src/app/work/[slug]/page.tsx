@@ -13,6 +13,7 @@ import CaseProgress from "@/components/case/CaseProgress";
 import Reveal from "@/components/case/Reveal";
 import SnapStrip from "@/components/case/SnapStrip";
 import ArtifactZoom from "@/components/case/ArtifactZoom";
+import BackToWork from "@/components/case/BackToWork";
 
 // each project's own typeface, for its design-system specimen (Inter is the site's own font)
 const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "700"], display: "swap" });
@@ -77,16 +78,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-paper/85 backdrop-blur-md">
         <div className={`mx-auto flex h-16 max-w-6xl items-center justify-between ${GUTTER}`}>
           <div className="flex items-center gap-3 sm:gap-4">
-            <Link
-              href="/#best-work"
-              aria-label={t.back}
-              title={t.back}
+            <BackToWork
+              slug={c.slug}
+              label={t.back}
               className="-ms-1 grid size-10 place-items-center rounded-full border border-white/15 text-ink transition-[border-color,transform,color] duration-300 hover:-translate-x-0.5 hover:border-blue-glow/60 hover:text-blue-glow active:scale-95 rtl:hover:translate-x-0.5"
             >
               <svg viewBox="0 0 16 16" className="size-4 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" />
               </svg>
-            </Link>
+            </BackToWork>
             <Link href="/" className="font-script text-[1.7rem] leading-none text-ink transition-colors hover:text-blue-glow" aria-label={t.home} dir="ltr">
               El-Dweik
             </Link>

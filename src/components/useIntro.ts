@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { returnTo } from "@/lib/depth";
 
 /**
  * "Atom formation" intro timeline.
@@ -31,8 +32,11 @@ let played = false;
 
 export function useIntro(isDesktop: boolean | null) {
   const reduce = useReducedMotion();
-  const [stage, setStage] = useState<number>(STAGE.idle);
-  const [instant, setInstant] = useState(false);
+  // back from a case study (or already played this visit): the page is simply there — no loader,
+  // no intro. (`played` and `returnTo` are only ever set on the client, after the first load, so
+  // the server's render and the first client render still agree.)
+  const [stage, setStage] = useState<number>(() => (played || returnTo.slug ? STAGE.done : STAGE.idle));
+  const [instant, setInstant] = useState(() => played || !!returnTo.slug);
   const [quick, setQuick] = useState(false);
   const timers = useRef<number[]>([]);
 
@@ -47,9 +51,10 @@ export function useIntro(isDesktop: boolean | null) {
     if (isDesktop === null) return; // wait until layout is known
     // the intro is the front door: a reload starts at the top, not wherever the page was left
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    if (window.scrollY > 0 && !location.hash) window.scrollTo(0, 0);
+    if (window.scrollY > 0 && !location.hash && !returnTo.slug) window.scrollTo(0, 0);
 
-    if (reduce || played) {
+    if (reduce || played || returnTo.slug) {
+      played = true;
       // Deferred so the state update isn't synchronous inside the effect.
       const t = window.setTimeout(finish, 0);
       return () => clearTimeout(t);

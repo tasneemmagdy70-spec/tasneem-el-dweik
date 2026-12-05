@@ -21,6 +21,11 @@ export const LAYERS = [
   { n: "07", name: "Contact", note: "Let's talk", id: "contact" },
 ] as const;
 
+/** Set by a case study's "back" (or the browser's back) just before the home page opens: which
+ *  case study you are leaving, so the home page can open straight on that project in the orbit.
+ *  It lives in memory only, so a reload or a fresh visit always gets the normal front door. */
+export const returnTo: { slug: string | null } = { slug: null };
+
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ── the glide: one eased trip between two resting points ── */
