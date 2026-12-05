@@ -47,9 +47,7 @@ export default function ProjectsGrid() {
           <div>
             <DepthTag n="05" name="More work" depth="-420m" />
             <h2 className="font-serif text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.98] tracking-[-0.02em] text-ink">
-              More
-              <br />
-              <span className="italic text-blue-glow">work</span>.
+              More <span className="italic text-blue-glow">work</span>.
             </h2>
           </div>
           <p className="max-w-[24rem] text-[0.92rem] leading-relaxed text-ink-soft sm:text-[1.02rem] lg:text-[0.92rem]">
