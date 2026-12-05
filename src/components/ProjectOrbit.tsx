@@ -98,8 +98,13 @@ export default function ProjectOrbit({ index, onIndex, drag, show, enabled, mobi
   const PAD = mobile && !tablet ? 8 : 10; // the folder's edge around the cover
   // the folder's lower part (type, name, line, the action): a planned height per size — and if its
   // content ever needs more (a larger system font, browser zoom), the measured height wins, so the
-  // words and the button are never squeezed or cut
-  const [bodyH, setBodyH] = useState(0);
+  // words and the button are never squeezed or cut.
+  // The measurement belongs to one screen size: the folder's front has that height as its own
+  // minimum, so a stale, taller reading (say, from desktop, where the words stand beside the cover)
+  // could never shrink back — it would stretch the folder into a tall, thin strip on a tablet.
+  const sizeKey = `${mobile ? (tablet ? "t" : "m") : "d"}:${Math.round(vw)}x${Math.round(vh)}`;
+  const [body, setBody] = useState({ key: "", h: 0 });
+  const bodyH = body.key === sizeKey ? body.h : 0;
   const PH = Math.max(tablet ? 192 : mobile ? 152 : 196, bodyH);
   const GAP_TOP = tablet ? 40 : mobile ? 30 : 28; // title → card
   const GAP_ROW = tablet ? 28 : mobile ? 22 : 30; // card → controls
@@ -196,12 +201,13 @@ export default function ProjectOrbit({ index, onIndex, drag, show, enabled, mobi
   useLayoutEffect(() => {
     const el = fronts.current[active];
     if (!el) return;
-    const measure = () => setBodyH((h) => (Math.abs(el.offsetHeight - h) > 1 ? el.offsetHeight : h));
+    const measure = () =>
+      setBody((b) => (b.key === sizeKey && Math.abs(el.offsetHeight - b.h) <= 1 ? b : { key: sizeKey, h: el.offsetHeight }));
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     measure();
     return () => ro.disconnect();
-  }, [active]);
+  }, [active, sizeKey]);
   // where the stage is between projects (eases to `index` on every turn)
   // (an unhurried in-out turn: the hand-over should read as a calm orbit, not a flick)
   const at = useMotionValue(index);
