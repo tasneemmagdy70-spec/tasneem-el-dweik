@@ -54,6 +54,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // our scroll is smooth (the glides between layers); a page change must not be — this tells
+      // Next to jump, not animate, when it moves to the top of a new page (otherwise opening a case
+      // study from the orbit plays a fast scroll up the new page)
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${serif.variable} ${script.variable} ${mono.variable} antialiased`}
       suppressHydrationWarning
     >
