@@ -84,6 +84,14 @@ export const MORE_WORK: Project[] = [
     image: "/images/projects/shoplytics.webp",
   },
   {
+    name: "Rooted",
+    what: "Plant store",
+    meta: "Website · E-commerce",
+    hue: 120,
+    href: `${BE}/249226671/Rooted-Plants-Green-Solutions-Website-UIUX-Design`,
+    image: "/images/projects/rooted.webp",
+  },
+  {
     name: "Glowry",
     what: "Self-care e-commerce store",
     meta: "Website · E-commerce",

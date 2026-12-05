@@ -6,12 +6,12 @@ import { BEHANCE_URL, EMAIL, EMAIL_URL, LINKEDIN_URL, WHATSAPP_DISPLAY, WHATSAPP
 import CopyButton from "./CopyButton";
 import ContactAtom from "./ContactAtom";
 import DeepAmbient, { DepthTag } from "./DeepAmbient";
-import { ArrowUpRight, LinkedInIcon, MailIcon, WhatsAppIcon } from "./icons";
+import { ArrowUpRight, BehanceIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "./icons";
 import { SoundSwitch } from "./SoundToggle";
 
 /**
  * CONTACT — the end of the dive. Every way in gets the same weight: a recruiter
- * may prefer email or LinkedIn, a client WhatsApp — so three equal channels.
+ * may prefer email or LinkedIn, a client WhatsApp, anyone the work on Behance — so four equal channels.
  * (The CV lives in the hero and the menu.) The nucleus behind
  * the headline wakes up whenever one of them is about to be used.
  */
@@ -23,11 +23,12 @@ const item: Variants = {
 };
 const reveal = { initial: "hidden", whileInView: "show", viewport: { once: true, margin: "-8% 0px" }, variants: item } as const;
 
-// one set, one colour: the real marks, solid, so the three ways in read as equals
+// one set, one colour: the real marks, solid, so the four ways in read as equals
 const icon = {
   mail: <MailIcon className="size-[19px] sm:size-[21px]" />,
   chat: <WhatsAppIcon className="size-[18px] sm:size-[20px]" />,
   linkedin: <LinkedInIcon className="size-[16px] sm:size-[18px]" />,
+  behance: <BehanceIcon className="size-[19px] sm:size-[21px]" />,
 };
 
 type Channel = { key: string; label: string; value: string; line: string; href: string; icon: ReactNode; action: string; download?: boolean };
@@ -59,6 +60,15 @@ const CHANNELS: Channel[] = [
     href: LINKEDIN_URL,
     icon: icon.linkedin,
     action: "Follow along",
+  },
+  {
+    key: "behance",
+    label: "Behance",
+    value: "behance.net/Tasneem_Eldweik",
+    line: "Every case study in full, and new work as it lands.",
+    href: BEHANCE_URL,
+    icon: icon.behance,
+    action: "See all my work",
   },
 ];
 
