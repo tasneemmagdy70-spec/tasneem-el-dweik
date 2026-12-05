@@ -68,6 +68,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const rtl = lang === "ar";
   const t = CASE_STRINGS[lang];
   const noun = c.screens.noun ?? t.screens;
+  const mobile = c.screens.mobile;
   const screensNote = (shown: number, total?: string) => t.count(shown, total, noun);
 
   return (
@@ -327,9 +328,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
         {/* ── final screens: phones in a row, then the web app and the dashboard in browser frames ── */}
         <Band label={c.screens.title ?? t.finalScreens} n={nScreens}>
-          <Sub title={t.mobile} note={screensNote(c.screens.mobile.reduce((n, f) => n + f.shots.length, 0), c.screens.totals.mobile)} />
+          {mobile && (
+            <>
+          <Sub title={t.mobile} note={screensNote(mobile.reduce((n, f) => n + f.shots.length, 0), c.screens.totals.mobile)} />
           <div className="space-y-4">
-            {c.screens.mobile.map((flow, f) => (
+            {mobile.map((flow, f) => (
               <Reveal key={flow.title}>
                 <div className="grid gap-6 overflow-hidden rounded-3xl border border-white/10 bg-panel/40 p-5 sm:p-8 md:grid-cols-[13rem_1fr] md:items-center md:gap-8 lg:grid-cols-[15rem_1fr] lg:gap-12 lg:p-10">
                   <div>
@@ -352,10 +355,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </Reveal>
             ))}
           </div>
+            </>
+          )}
 
           {c.screens.web && (
             <>
-              <Sub title={t.web} note={screensNote(c.screens.web.length, c.screens.totals.web)} className="mt-14 lg:mt-20" />
+              <Sub title={t.web} note={screensNote(c.screens.web.length, c.screens.totals.web)} className={mobile ? "mt-14 lg:mt-20" : ""} />
               <Reveal>
                 <Collection shots={c.screens.web} />
               </Reveal>
@@ -364,7 +369,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
           {c.screens.dashboard && (
             <>
-              <Sub title={t.dashboard} note={screensNote(c.screens.dashboard.length, c.screens.totals.dashboard)} className="mt-14 lg:mt-20" />
+              <Sub title={t.dashboard} note={screensNote(c.screens.dashboard.length, c.screens.totals.dashboard)} className={mobile || c.screens.web ? "mt-14 lg:mt-20" : ""} />
               <Reveal>
                 <Collection shots={c.screens.dashboard} mirror />
               </Reveal>

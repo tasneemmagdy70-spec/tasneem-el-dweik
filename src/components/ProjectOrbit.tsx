@@ -427,13 +427,13 @@ export default function ProjectOrbit({ index, onIndex, drag, show, enabled, mobi
         <p className="mb-2.5 hidden items-center gap-3 font-mono text-[10px] uppercase tracking-[0.25em] text-blue-glow lg:flex">
           <span>04</span>
           <span className="h-px w-8 bg-blue-glow/50" />
-          <span className="text-ink-soft">Featured case studies</span>
+          <span className="text-ink-soft">Featured team projects</span>
         </p>
         <h2 className="font-serif text-[clamp(2rem,min(4.4vw,6svh),3.4rem)] sm:text-[clamp(3.25rem,8.5vw,5rem)] lg:text-[clamp(2rem,min(4.4vw,6svh),3.4rem)] leading-none tracking-[-0.02em] text-ink [text-shadow:0_2px_18px_rgb(var(--rgb-halo)/0.9)]">
-          My best work, <span className="italic text-blue-glow">in orbit</span>.
+          Top team work, <span className="italic text-blue-glow">in orbit</span>.
         </h2>
         <p className="mt-2 text-[0.85rem] leading-snug text-ink-soft sm:mt-3 sm:text-[1.1rem] lg:mt-2 lg:text-[0.85rem]">
-          Five case studies that show <span className="text-ink">how I think</span> — research to final UI.
+          Five team projects where I worked on <span className="text-ink">every step</span>, from research to final UI.
         </p>
       </motion.div>
 

@@ -28,7 +28,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 // (see useLayerPager). The projects in The Core turn sideways — they never use the scroll.
 
 /** One line per layer, for the "next" peek at the bottom of the screen. */
-const PEEK: Record<number, string> = { 1: "Every surface hides a reason.", 2: "Layers, not guesses.", 3: "My best work, in orbit." };
+const PEEK: Record<number, string> = { 1: "Every surface hides a reason.", 2: "Layers, not guesses.", 3: "Top team work, in orbit." };
 
 const CHAPTERS = [
   {
@@ -64,7 +64,7 @@ const CHAPTERS = [
     electrons: [
       ["NOVU", "Sana'a"],
       ["Khota", "Saknny"],
-      ["Rooted", "+ more"],
+      ["Hawy", "+ more"],
     ],
   },
 ];
@@ -846,7 +846,7 @@ function RItem({ as = "div", className, children }: RItemProps) {
 
 /** A ghost of the next layer: the eye knows what's coming before the thumb gets there. */
 function Teaser({ chapter, onNext, className = "", large = false }: { chapter: number; onNext: () => void; className?: string; large?: boolean }) {
-  const n = chapter === 3 ? { n: "05", name: "More work", title: <>Earlier experiments.</> } : HEADS[chapter + 1];
+  const n = chapter === 3 ? { n: "05", name: "More work", title: <>More work.</> } : HEADS[chapter + 1];
   return (
     <button type="button" onClick={onNext} className={`group block w-full text-left ${className}`} aria-label={`Next: ${n.name}`}>
       <span className="mb-2 flex items-center gap-2.5 font-mono text-[9.5px] uppercase tracking-[0.24em] text-ink-soft sm:text-[11px]">
@@ -1010,7 +1010,7 @@ const HEADS: Record<number, { n: string; name: string; title: ReactNode }> = {
     name: "Best work",
     title: (
       <>
-        My best work,
+        Top team work,
         <br />
         <span className="italic text-blue-glow">in orbit</span>.
       </>

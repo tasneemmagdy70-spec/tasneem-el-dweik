@@ -10,9 +10,9 @@ import { ArrowUpRight } from "./icons";
 import { BTN_PRIMARY, BTN_PRIMARY_ICON } from "@/lib/ui";
 
 /**
- * MORE WORK — the orbit holds the strongest work; this is the quieter tier under
- * it. Not a second gallery of the same projects: a compact index of earlier
- * work (scan it in one glance), then one clear way to everything else (Behance).
+ * MORE WORK — the orbit holds the top team projects; this is the quieter tier under
+ * it. Not a second gallery of the same projects: a compact index of more work
+ * (scan it in one glance), then one clear way to everything else (Behance).
  *   every row carries its cover; on desktop the hovered row stays bright, the rest step back
  */
 
@@ -47,13 +47,13 @@ export default function ProjectsGrid() {
           <div>
             <DepthTag n="05" name="More work" depth="-420m" />
             <h2 className="font-serif text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.98] tracking-[-0.02em] text-ink">
-              Earlier
+              More
               <br />
-              <span className="italic text-blue-glow">experiments</span>.
+              <span className="italic text-blue-glow">work</span>.
             </h2>
           </div>
           <p className="max-w-[24rem] text-[0.92rem] leading-relaxed text-ink-soft sm:text-[1.02rem] lg:text-[0.92rem]">
-            Where the process took shape — the projects before the ones above. Each opens its case study on Behance.
+            Apps, dashboards and websites beyond the orbit. Each opens its case study on Behance.
           </p>
         </motion.div>
 

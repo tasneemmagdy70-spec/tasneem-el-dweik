@@ -1,7 +1,7 @@
 /**
  * The work, in two tiers:
- *   FEATURED  — the strongest work; it gets the orbit (layer 04, "The Core").
- *   MORE_WORK — earlier projects, listed under it ("More work"), with Behance for the rest.
+ *   FEATURED  — the top team projects; they get the orbit (layer 04), each with its own case study.
+ *   MORE_WORK — more projects, listed under it ("More work"), each opening on Behance.
  * Add, remove or reorder freely. Covers come from each project's Behance cover
  * (public/images/projects); `hue` tints the generated fallback cover if an
  * image is ever missing.
@@ -56,46 +56,55 @@ export const FEATURED: Project[] = [
     image: "/images/projects/saknny.webp",
   },
   {
-    name: "Rooted",
-    what: "Plants & green solutions",
-    meta: "Website · E-commerce",
-    hue: 120,
-    href: `${BE}/249226671/Rooted-Plants-Green-Solutions-Website-UIUX-Design`,
-    image: "/images/projects/rooted.webp",
+    name: "Hawy",
+    what: "AI football analytics platform",
+    meta: "Web platform · Dashboard",
+    hue: 96,
+    href: `${BE}/248320787/Hawy-AI-Powered-Football-Analytics-Platform`,
+    caseStudy: "/work/hawy",
+    image: "/images/projects/hawy.webp",
   },
 ];
 
 export const MORE_WORK: Project[] = [
   {
-    name: "Hawy",
-    what: "AI football analytics platform",
-    meta: "Dashboard · Data viz",
-    hue: 96,
-    href: `${BE}/248320787/Hawy-AI-Powered-Football-Analytics-Platform`,
-    image: "/images/projects/hawy.webp",
+    name: "Quittie",
+    what: "Gamified quit-smoking app",
+    meta: "Mobile · UX case study",
+    hue: 270,
+    href: `${BE}/259434285/Quittie-Gamified-Quit-Smoking-App-UX-Case-Study`,
+    image: "/images/projects/quittie.webp",
+  },
+  {
+    name: "Shoplytics",
+    what: "E-commerce analytics dashboard",
+    meta: "Dashboard · UI/UX",
+    hue: 250,
+    href: `${BE}/259437289/Shoplytics-E-commerce-Dashboard-UIUX-Case-Study`,
+    image: "/images/projects/shoplytics.webp",
+  },
+  {
+    name: "Glowry",
+    what: "Self-care e-commerce store",
+    meta: "Website · E-commerce",
+    hue: 340,
+    href: `${BE}/249224613/Glowry-Self-Care-E-Commerce-Website-UIUX-Design`,
+    image: "/images/projects/glowry.webp",
   },
   {
     name: "Unwind",
-    what: "Mental wellness landing page",
+    what: "Calm for overthinkers",
     meta: "Website · Landing page",
-    hue: 225,
-    href: `${BE}/249152477/Unwind-Mental-Wellness-Landing-Page`,
+    hue: 255,
+    href: `${BE}/249152477/Unwind`,
     image: "/images/projects/unwind.webp",
   },
   {
     name: "Magic AI",
-    what: "AI recipe generator",
+    what: "AI cooking assistant",
     meta: "Web app · AI",
     hue: 24,
-    href: `${BE}/249151875/Magic-AI-Cooking-Assistant-UIUX-Design`,
+    href: `${BE}/249151875/Magic-AI-Cooking-Assistant`,
     image: "/images/projects/magic.webp",
-  },
-  {
-    name: "Campus Pulse",
-    what: "University events platform",
-    meta: "Website · Events",
-    hue: 205,
-    href: `${BE}/239546735/Campus-Pulse-Events-Website`,
-    image: "/images/projects/campus.webp",
   },
 ];

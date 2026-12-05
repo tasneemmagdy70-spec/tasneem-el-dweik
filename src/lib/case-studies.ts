@@ -47,7 +47,7 @@ export type CaseStudy = {
     title?: string; // section title, "Final screens" by default (e.g. "Wireframes")
     noun?: string; // what is counted, "screens" by default
     /** mobile, as user flows: each a few screens in the order you meet them */
-    mobile: { title: string; note: string; shots: Figure[] }[];
+    mobile?: { title: string; note: string; shots: Figure[] }[];
     /** web size and dashboard, as one collection each — the first screen leads */
     web?: Figure[];
     dashboard?: Figure[];
@@ -61,6 +61,7 @@ const IMG = "/images/work/novu";
 const SANAA = "/images/work/sanaa";
 const SAKNNY = "/images/work/saknny";
 const KHOTA = "/images/work/khota";
+const HAWY = "/images/work/hawy";
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -551,6 +552,101 @@ export const CASE_STUDIES: CaseStudy[] = [
       { value: "5", label: "مراحل تفكير تصميمي" },
       { value: "12", label: "سؤالًا في مقابلات المستخدمين" },
       { value: "1", label: "اختبار A/B حسم الشاشة الرئيسية" },
+    ],
+  },
+  {
+    slug: "hawy",
+    n: "05",
+    name: "Hawy",
+    tagline: "One place for a club's wearables, tactics and match video.",
+    behance: "https://www.behance.net/gallery/248320787/Hawy-AI-Powered-Football-Analytics-Platform",
+    chips: ["UX research", "UI design", "Web platform", "Dashboard", "Data visualisation", "AI tagging", "Personas", "Design system", "EN / AR (RTL)", "1-week sprint"],
+    cover: { src: "/images/projects/hawy.webp", w: 808, h: 632, alt: "Hawy: the future of football performance." },
+    accent: "#B85536",
+    process: {
+      stats: [
+        { value: "3", label: "user roles: coach, analyst, admin" },
+        { value: "3", label: "personas, one per role" },
+        { value: "2", label: "languages, EN / AR (RTL)" },
+        { value: "1", label: "week, from research to handoff" },
+      ],
+      phases: [
+        {
+          name: "Discover",
+          methods: ["Stakeholder interviews", "Competitive analysis", "Personas"],
+          figure: { src: `${HAWY}/ux/personas.webp`, w: 1440, h: 1049, alt: "Persona: a performance analyst's responsibilities, pain points and goals." },
+        },
+        {
+          name: "Define",
+          methods: ["Problem framing", "User flows", "Information architecture"],
+          figure: { src: `${HAWY}/ux/challenge.webp`, w: 1440, h: 731, alt: "The challenge: wearable data silos, disconnected video and late decisions." },
+        },
+        {
+          name: "Design",
+          methods: ["High-fidelity UI", "Design system", "Bilingual EN / AR layouts"],
+          figure: { src: `${HAWY}/ux/design-approach.webp`, w: 1440, h: 1037, alt: "Four-step process and the design system at a glance." },
+        },
+        {
+          name: "Deliver",
+          methods: ["Design QA", "Handoff documentation", "Stakeholder sign-off"],
+          figure: { src: `${HAWY}/ux/results.webp`, w: 1440, h: 1150, alt: "Key results and what the project taught us." },
+        },
+      ],
+      insights: [
+        { title: "Tagging eats the analyst's day", body: "Manual video tagging can take hours per match." },
+        { title: "Coaches need answers, not reports", body: "Reports are too dense to scan in the little time they have." },
+        { title: "The data lives in too many places", body: "Wearables, tactics and video each sit in their own tool." },
+      ],
+    },
+    problem: {
+      before: "Clubs collect wearable, tactical and video data, but it sits in ",
+      lit: "separate tools",
+      after: ", so decisions come late.",
+      quote: "Data reports can be overly complex and difficult to scan quickly.",
+    },
+    decisions: [
+      {
+        title: "One home for match day",
+        why: "Live telemetry, standings, fixtures and star players' fatigue on a single screen.",
+        figure: { src: `${HAWY}/decisions/home.webp`, w: 1400, h: 875, alt: "The overview dashboard on match day." },
+      },
+      {
+        title: "Four lenses on every player",
+        why: "Overview, performance, stats and video, anchored to a 3D body model of the player.",
+        figure: { src: `${HAWY}/decisions/lenses.webp`, w: 1400, h: 875, alt: "Player library: overview and stats lenses around the 3D body model." },
+      },
+      {
+        title: "AI tags, the analyst reviews",
+        why: "Upload the match, let AI mark the events, then correct them on a colour-coded timeline.",
+        figure: { src: `${HAWY}/decisions/tagging.webp`, w: 1400, h: 875, alt: "Video analysis with AI-tagged events on the timeline." },
+      },
+    ],
+    system: {
+      colors: [
+        { hex: "#131522", name: "Background" },
+        { hex: "#141829", name: "Surface" },
+        { hex: "#172139", name: "Surface alt" },
+        { hex: "#59332C", name: "Accent" },
+        { hex: "#22C45E", name: "Success" },
+      ],
+      font: "Inter",
+      sizes: [24, 16],
+    },
+    screens: {
+      web: [
+        { src: `${HAWY}/screens/dash.webp`, w: 1440, h: 1207, alt: "Match-day home: live match, standings, recent analyses and star players." },
+        { src: `${HAWY}/screens/analysis.webp`, w: 1440, h: 1022, alt: "Video analysis with AI-tagged events, team stats and heatmaps." },
+        { src: `${HAWY}/screens/overview.webp`, w: 1440, h: 1545, alt: "Player library: a player's overview with the 3D body model and heatmap." },
+        { src: `${HAWY}/screens/performance.webp`, w: 1440, h: 1548, alt: "Player library: the performance lens." },
+        { src: `${HAWY}/screens/stats.webp`, w: 1440, h: 1542, alt: "Player library: the stats lens." },
+      ],
+      totals: { mobile: "0" },
+    },
+    impact: [
+      { value: "-42%", label: "time to insight (15 → 8.7 min)" },
+      { value: "12+", label: "modules shipped in one week" },
+      { value: "3", label: "roles in one platform" },
+      { value: "100%", label: "stakeholder sign-off" },
     ],
   },
 ];
